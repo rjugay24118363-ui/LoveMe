@@ -125,3 +125,40 @@ button {
         padding: 30px 15px;
     }
 }
+
+
+/* CONTINUOUS FALLING HEARTS */
+.heart-rain {
+    position: fixed;
+    top: -50px;
+    color: #ff4f91;
+    pointer-events: none;
+    z-index: 0;
+    animation: heartFall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes heartFall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    90% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}

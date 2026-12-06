@@ -42,3 +42,35 @@ yesBtn.addEventListener("touchstart", (event) => {
     event.preventDefault();
     moveYesButton();
 });
+
+
+// CONTINUOUS HEART RAIN
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart-rain";
+
+    const heartTypes = ["💗", "💕", "💖", "💘", "♥"];
+
+    heart.textContent =
+        heartTypes[Math.floor(Math.random() * heartTypes.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        Math.random() * 20 + 15 + "px";
+
+    heart.style.animationDuration =
+        Math.random() * 4 + 5 + "s";
+
+    document.body.appendChild(heart);
+
+    // Remove after reaching the bottom
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+// Generate hearts continuously
+setInterval(createHeart, 250);
