@@ -1,27 +1,38 @@
-
-const yesBtn = document.getElementById("yesBtn");
-const noBtn = document.getElementById("noBtn");
-const buttonArea = document.getElementById("buttonArea");
-const message = document.getElementById("message");
-
-// Move YES button to a random position
+// Move YES anywhere on the entire screen
 function moveYesButton() {
 
-    const areaWidth = buttonArea.clientWidth;
-    const areaHeight = buttonArea.clientHeight;
-
-    const buttonWidth = yesBtn.offsetWidth;
-    const buttonHeight = yesBtn.offsetHeight;
-
-    const maxX = areaWidth - buttonWidth;
-    const maxY = areaHeight - buttonHeight;
+    const maxX = window.innerWidth - yesBtn.offsetWidth;
+    const maxY = window.innerHeight - yesBtn.offsetHeight;
 
     const randomX = Math.random() * maxX;
     const randomY = Math.random() * maxY;
 
+    yesBtn.style.position = "fixed";
     yesBtn.style.left = randomX + "px";
     yesBtn.style.top = randomY + "px";
+    yesBtn.style.zIndex = "9999";
 }
+
+// Move when mouse approaches
+yesBtn.addEventListener("mouseenter", moveYesButton);
+
+// Move when clicked
+yesBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    moveYesButton();
+});
+
+// NO button stays in place
+noBtn.addEventListener("click", () => {
+    message.textContent = "Oh no! Are you sure? 🥺";
+});
+
+// Mobile support
+yesBtn.addEventListener("touchstart", (event) => {
+    event.preventDefault();
+    moveYesButton();
+});
+
 
 // Move when someone approaches the YES button
 yesBtn.addEventListener("mouseenter", moveYesButton);

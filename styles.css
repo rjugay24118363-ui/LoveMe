@@ -162,3 +162,9 @@ button {
     position: relative;
     z-index: 1;
 }
+
+#yesBtn {
+    position: fixed;
+    z-index: 9999;
+    transition: left 0.15s ease, top 0.15s ease;
+}
