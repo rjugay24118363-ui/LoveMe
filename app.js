@@ -1,4 +1,9 @@
-// Move YES anywhere on the entire screen
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+// Move anywhere on the entire browser screen
 function moveYesButton() {
 
     const maxX = window.innerWidth - yesBtn.offsetWidth;
@@ -7,11 +12,27 @@ function moveYesButton() {
     const randomX = Math.random() * maxX;
     const randomY = Math.random() * maxY;
 
-    yesBtn.style.position = "fixed";
     yesBtn.style.left = randomX + "px";
     yesBtn.style.top = randomY + "px";
-    yesBtn.style.zIndex = "9999";
 }
+
+// Mouse interaction
+yesBtn.addEventListener("mouseenter", moveYesButton);
+
+// Click interaction
+yesBtn.addEventListener("click", moveYesButton);
+
+// Mobile interaction
+yesBtn.addEventListener("touchstart", (event) => {
+    event.preventDefault();
+    moveYesButton();
+});
+
+// NO button remains stationary
+noBtn.addEventListener("click", () => {
+    message.textContent = "Oh no! Are you sure? 🥺";
+});
+
 
 // Move when mouse approaches
 yesBtn.addEventListener("mouseenter", moveYesButton);

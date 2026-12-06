@@ -71,16 +71,17 @@ button {
     transition: background 0.2s;
 }
 
+
 #yesBtn {
+    position: fixed;
+    left: 20%;
+    top: 50%;
     background: #ff4f91;
     color: white;
-    left: 20%;
-    top: 65px;
+    z-index: 9999;
+    transition: left 0.15s ease, top 0.15s ease;
 }
 
-#yesBtn:hover {
-    background: #e52e78;
-}
 
 #noBtn {
     background: #e8e8e8;
