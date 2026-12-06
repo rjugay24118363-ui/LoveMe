@@ -34,7 +34,7 @@ yesBtn.addEventListener("click", (event) => {
 
 // Make the NO button stay in place
 noBtn.addEventListener("click", () => {
-    message.textContent = "Oh no! Are you sure? 🥺";
+    message.textContent = "Sure ka? huhu 🥺";
 });
 
 // Support touchscreen devices
